@@ -47,3 +47,5 @@
 .companion-help-footer{display:flex;justify-content:flex-end;margin-top:16px}
 @media(max-width:700px){.companion-help-layout{grid-template-columns:1fr;gap:8px}.companion-help-layout img{max-height:48vh}}
 .redistribution-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:18px 0}.redistribution-actions .primary{background:#eac77e;color:#191919;font-weight:700}.redistribution-info{font-size:20px;line-height:1;min-width:40px}
+
+.slot-lock{position:absolute;top:7px;right:7px;z-index:2;width:30px;height:30px;padding:0;border-radius:7px;background:#20232e;color:#e9c582;font-size:20px;line-height:1}.slot-lock.is-blocked{color:#ff7777;border-color:#a84b50}.slot.empty.blocked-slot{background:#292027;border-color:#75464c;opacity:.75;cursor:not-allowed}.slotwrap{position:relative}.slotwrap>.slot.empty{width:100%;height:auto;min-height:0}
