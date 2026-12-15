@@ -31,3 +31,19 @@
 .income-field input.income-missing{animation:income-border-pulse 2s ease-in-out infinite;}
 @keyframes income-border-pulse{0%,100%{border-color:#414653}50%{border-color:#e9c582}}
 @media(prefers-reduced-motion:reduce){.income-field input.income-missing{animation:none;border-color:#e9c582}}
+
+.companion-panel{margin:18px 0;padding:20px;border:1px solid #e9c57d;border-radius:14px;background:#24221f}.companion-panel h3{color:#e9c57d;margin:0 0 8px}.companion-panel p{margin:0 0 12px}.companion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}.companion-row{display:flex;align-items:center;gap:8px;border:1px solid #514631;border-radius:9px;padding:12px}.companion-row span{flex:1}.companion-row small{display:block;margin-top:4px}.companion-row input{width:105px;min-width:0}.companion-panel small{color:#b9b5ad}
+
+.companion-adjust{display:flex;justify-content:flex-end;margin-top:10px}.companion-adjust button{font-size:.85rem;padding:6px 10px}
+.companion-heading{display:flex;align-items:center;gap:10px}
+.companion-info{border:0;background:transparent;color:#e8c580;font-size:22px;padding:2px 5px;line-height:1;cursor:pointer}
+.companion-info:hover,.companion-info:focus-visible{background:#e8c58022;outline:1px solid #e8c580}
+#companionHelp{width:min(94vw,1500px);max-width:94vw;max-height:94vh;padding:28px;background:#191c26;color:#e5e7ef;border:1px solid #bca16e;border-radius:16px;box-sizing:border-box;overflow:auto}
+#companionHelp::backdrop{background:rgba(0,0,0,.8)}
+#companionHelp .modal-close{position:absolute;top:12px;right:12px}
+.companion-help-layout{display:grid;grid-template-columns:minmax(200px,26%) minmax(0,1fr);gap:24px;align-items:start;padding-top:24px}
+.companion-help-layout h2{color:#e8c580;margin-top:0}
+.companion-help-layout img{width:100%;max-height:70vh;object-fit:contain}
+.companion-help-footer{display:flex;justify-content:flex-end;margin-top:16px}
+@media(max-width:700px){.companion-help-layout{grid-template-columns:1fr;gap:8px}.companion-help-layout img{max-height:48vh}}
+.redistribution-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:18px 0}.redistribution-actions .primary{background:#eac77e;color:#191919;font-weight:700}.redistribution-info{font-size:20px;line-height:1;min-width:40px}

@@ -18,3 +18,5 @@ Developed by Sutaca. Game artwork belongs to its respective rights holders; publ
 - Missing base income: gentle gold input-border animation.
 - Apply-to-all bonus available for 35 characters with shared operation skill patterns; individual values remain editable.
 - Decimal comma and point accepted by existing parser.
+
+V6.6.21 experimental: informe o bônus das companheiras (%) de cada edifício. Não utiliza multiplicador fixo.
