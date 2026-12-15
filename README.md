@@ -1,6 +1,6 @@
 # LR Income Optimizer
 
-Unofficial income optimization tool for Laguna Rosa, developed by **Sutaca**. Based on V6.6.29.
+Unofficial income optimization tool for Laguna Rosa, developed by **Sutaca**. Based on V6.6.30.
 
 ## Status
 
