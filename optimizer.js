@@ -53,11 +53,44 @@ Object.assign(dictionary,{
 'Marcar todos':['Select all','Marcar todos'],'Desmarcar todos':['Clear all','Desmarcar todos'],
 'Escolha como deseja selecionar':['Choose how to select','Elige cómo seleccionar']});
 Object.assign(dictionary,{'Meus edifícios':['My buildings','Mis edificios'],'Selecione os edifícios que você possui. Os desmarcados serão ignorados pelo otimizador.':['Select the buildings you own. Unchecked buildings will be ignored by the optimizer.','Selecciona los edificios que tienes. El optimizador ignorará los que no estén marcados.']});
+Object.assign(dictionary,{
+'Filtrar por divisão':['Filter by class','Filtrar por clase'],
+'Marcar todos os edifícios de todas as divisões':['Select all buildings in every class','Marcar todos los edificios de todas las clases'],
+'Desmarcar todos os edifícios de todas as divisões':['Clear all buildings in every class','Desmarcar todos los edificios de todas las clases']
+});
 let ownershipDraft=null;
-function ownership(keep=false){if(!keep)ownershipDraft=data.b.map((_,i)=>owned(i));show(`<div class="ownership-panel"><h2>Meus edifícios</h2><p class="own-intro">Selecione os edifícios que você possui. Os desmarcados serão ignorados pelo otimizador.</p><div class="own-toolbar"><div><button onclick="ownAll(true)">Marcar todos</button> <button onclick="ownAll(false)">Desmarcar todos</button></div></div><div class="own-grid">${data.b.map((b,i)=>`<label class="own-tile"><input type="checkbox" class="owncheck" data-i="${i}" ${ownershipDraft[i]?'checked':''} onchange="ownChange(this)"><span>${esc(b.n)}</span></label>`).join('')}</div><div class="own-footer"><div class="own-counts"><span><b id="ownYes">${ownershipDraft.filter(Boolean).length}</b> <span>Possuídos</span></span><span><b id="ownNo">${ownershipDraft.filter(v=>!v).length}</b> <span>Não possuídos</span></span></div><button class="primary" onclick="saveOwnership()">Confirmar</button></div></div>`)}
-function ownChange(e){ownershipDraft[+e.dataset.i]=e.checked;$('ownYes').textContent=ownershipDraft.filter(Boolean).length;$('ownNo').textContent=ownershipDraft.filter(v=>!v).length}
-function ownAll(v){ownershipDraft.fill(v);document.querySelectorAll('.owncheck').forEach(e=>e.checked=v);$('ownYes').textContent=ownershipDraft.filter(Boolean).length;$('ownNo').textContent=ownershipDraft.filter(v=>!v).length}
-function saveOwnership(){let checks=[...document.querySelectorAll('.owncheck')];let next=checks.map(e=>e.checked);if(data.c.some(c=>c.at>=0&&!next[c.at])){alert('Libere as tripulantes antes de ocultar um edifício.');return}checks.forEach(e=>data.b[+e.dataset.i].owned=next[+e.dataset.i]);save();render();$('modal').close()}
+function ownership(){
+ ownershipDraft=data.b.map((_,i)=>owned(i));
+ const divisions=['Todas',...groups.slice(1)];
+ if(data.b.some(b=>!divisions.includes(b.g)))divisions.push('A confirmar');
+ show(`<div class="ownership-panel"><h2>Meus edifícios</h2><p class="own-intro">Selecione os edifícios que você possui. Os desmarcados serão ignorados pelo otimizador.</p>
+ <div class="own-toolbar"><div><button type="button" title="Marcar todos os edifícios de todas as divisões" onclick="ownAll(true)">Marcar todos</button> <button type="button" title="Desmarcar todos os edifícios de todas as divisões" onclick="ownAll(false)">Desmarcar todos</button></div></div>
+ <div class="own-filters" role="group" aria-label="Filtrar por divisão">${divisions.map((g,j)=>`<button type="button" data-own-filter="${j}" aria-pressed="${j===0}" class="${j===0?'active':''}" onclick="ownFilter(this)">${esc(g)}</button>`).join('')}</div>
+ <div class="own-grid">${data.b.map((b,i)=>`<label class="own-tile"><input type="checkbox" class="owncheck" data-i="${i}" ${ownershipDraft[i]?'checked':''} onchange="ownChange(this)"><span>${esc(b.n)}</span></label>`).join('')}</div>
+ <div class="own-footer"><div class="own-counts"><span><b id="ownYes">${ownershipDraft.filter(Boolean).length}</b> <span>Possuídos</span></span><span><b id="ownNo">${ownershipDraft.filter(v=>!v).length}</b> <span>Não possuídos</span></span></div><button type="button" class="primary" onclick="saveOwnership()">Confirmar</button></div></div>`);
+}
+function ownFilter(button){
+ const index=Number(button.dataset.ownFilter);
+ const division=index===0?null:index<groups.length?groups[index]:'A confirmar';
+ document.querySelectorAll('.own-filters button').forEach(b=>{
+  const active=b===button;
+  b.classList.toggle('active',active);
+  b.setAttribute('aria-pressed',String(active));
+ });
+ document.querySelectorAll('.owncheck').forEach(e=>{
+  const g=data.b[Number(e.dataset.i)].g;
+  e.closest('.own-tile').hidden=division!==null&&(division==='A confirmar'?groups.slice(1).includes(g):g!==division);
+ });
+ document.querySelector('.own-grid').scrollTop=0;
+}
+function updateOwnCounts(){$('ownYes').textContent=ownershipDraft.filter(Boolean).length;$('ownNo').textContent=ownershipDraft.filter(v=>!v).length}
+function ownChange(e){ownershipDraft[Number(e.dataset.i)]=e.checked;updateOwnCounts()}
+function ownAll(v){ownershipDraft.fill(v);document.querySelectorAll('.owncheck').forEach(e=>e.checked=v);updateOwnCounts()}
+function saveOwnership(){
+ const next=ownershipDraft.slice();
+ if(data.c.some(c=>c.at>=0&&!next[c.at])){alert('Libere as tripulantes antes de ocultar um edifício.');return}
+ data.b.forEach((b,i)=>b.owned=next[i]);save();render();$('modal').close()
+}
 
 Object.assign(dictionary,{
 'Remover tripulação':['Remove crew','Retirar tripulación'], 'Resetar tudo':['Reset everything','Restablecer todo'], 'Fechar':['Close','Cerrar'],

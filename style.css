@@ -49,3 +49,11 @@
 .redistribution-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:18px 0}.redistribution-actions .primary{background:#eac77e;color:#191919;font-weight:700}.redistribution-info{font-size:20px;line-height:1;min-width:40px}
 
 .slot-lock{position:absolute;top:7px;right:7px;z-index:2;width:30px;height:30px;padding:0;border-radius:7px;background:#20232e;color:#e9c582;font-size:20px;line-height:1}.slot-lock.is-blocked{color:#ff7777;border-color:#a84b50}.slot.empty.blocked-slot{background:#292027;border-color:#75464c;opacity:.75;cursor:not-allowed}.slotwrap{position:relative}.slotwrap>.slot.empty{width:100%;height:auto;min-height:0}
+
+/* Division filters in the building ownership dialog. */
+.own-filters{display:flex;flex-wrap:wrap;gap:7px;flex-shrink:0;margin:0 0 12px}
+.own-filters button{font-size:13px;padding:8px 12px;white-space:nowrap}
+.own-filters button.active{color:#e9c57e;border-color:#e9c57e;background:#30291f}
+.own-filters button:focus-visible{outline:2px solid #e9c57e;outline-offset:2px}
+.own-tile[hidden]{display:none!important}
+@media(max-width:550px){.own-filters{gap:5px;margin-bottom:8px}.own-filters button{font-size:12px;padding:6px 9px}}
