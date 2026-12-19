@@ -2,10 +2,6 @@
 
 Unofficial income optimization tool for Laguna Rosa, developed by **Sutaca**. Based on V6.6.30.
 
-## Status
-
-Private development build. Microsoft Defender reported Trojan:Script/Wacatac.B!ml on the original distribution; review is pending. This restructuring is not a security clearance. Do not publish or run pending review.
-
 ## Usage (after security review)
 
 Keep all files and folders together. Open index.html in a browser. Enter building base income, available slots and crewmate bonuses, then calculate and manually apply recommendations in the game. Local storage saves progress; JSON export/import provides backups. Portuguese, English and Spanish are supported.
